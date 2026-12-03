@@ -127,5 +127,31 @@ export async function descargarExcelLote(batchId, nombreSugerido = "predicciones
     throw new Error(extraerMensajeError(error));
   }
 }
+/**
+ * Envía un mensaje al asistente (agente de IA) y devuelve su respuesta.
+ */
+export async function enviarMensajeAgente(mensaje) {
+  try {
+    const { data } = await api.post("/api/v1/agente/mensaje", { mensaje });
+    return data;
+  } catch (error) {
+    throw new Error(extraerMensajeError(error));
+  }
+}
 
+/**
+ * Human in the loop: aprueba, edita o rechaza la respuesta sugerida.
+ */
+export async function decidirRespuestaAgente(solicitudId, decision, textoEditado = null) {
+  try {
+    const { data } = await api.post("/api/v1/agente/decision", {
+      solicitud_id: solicitudId,
+      decision,
+      texto_editado: textoEditado,
+    });
+    return data;
+  } catch (error) {
+    throw new Error(extraerMensajeError(error));
+  }
+}
 export default api;
