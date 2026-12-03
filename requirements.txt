@@ -24,6 +24,10 @@ PyYAML>=6.0.0
 matplotlib>=3.7.0
 jupyter>=1.0.0
 
+# Agente de IA (modelo de lenguaje vía Groq, API compatible con OpenAI)
+openai>=3.62.2
+python-dotenv>=1.2.4
+
 # Suite de Pruebas Automatizadas
 pytest>=8.0.0
 httpx2>=2.0 
