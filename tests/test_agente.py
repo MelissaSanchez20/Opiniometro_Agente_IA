@@ -165,3 +165,22 @@ def test_el_registro_guarda_la_ruta_y_las_herramientas():
     assert [e["evento"] for e in eventos] == ["solicitud", "ruta", "herramienta", "respuesta"]
     assert {e["solicitud_id"] for e in eventos} == {resultado["solicitud_id"]}
     assert eventos[2]["nombre"] == "clasificar_resena"
+
+    
+
+def test_el_agente_deja_la_respuesta_pendiente_y_no_la_guarda(tmp_path, monkeypatch):
+    from src.agente import aprobacion
+
+    monkeypatch.setattr(aprobacion, "RUTA_APROBADAS", tmp_path / "aprobadas.jsonl")
+    aprobacion.PENDIENTES.clear()
+    llm = _llm_guion(
+        _respuesta(RUTA_ANALIZAR),
+        _respuesta(llamadas=[_llamada("clasificar_resena", '{"texto": "muy rico"}')]),
+        _respuesta("Gracias por su visita."),
+    )
+
+    resultado = agente.responder("Analiza: muy rico", llm=llm, funciones=_funciones())
+
+    assert resultado["solicitud_id"] in aprobacion.PENDIENTES
+    assert not aprobacion.RUTA_APROBADAS.exists()
+    aprobacion.PENDIENTES.clear()
