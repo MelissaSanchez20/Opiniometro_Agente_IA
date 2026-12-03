@@ -8,7 +8,7 @@ Combina dos patrones de diseño agéntico:
 
 import json
 
-from src.agente import herramientas, registro
+from src.agente import aprobacion, herramientas, registro
 from src.agente.llm import ErrorModelo, llamar_modelo
 from src.agente.router import elegir_ruta
 
@@ -124,13 +124,15 @@ def _especialista_analisis(solicitud_id, mensaje, llm, funciones) -> dict:
             solicitud_id, "error", "No pude completar el análisis. Intenta de nuevo.", ruta=ruta
         )
 
+    respuesta_sugerida = texto.strip()
+    aprobacion.registrar_pendiente(solicitud_id, clasificacion, respuesta_sugerida)
     return _cerrar(
         solicitud_id,
         "pendiente_aprobacion",
         "Revisa la respuesta sugerida antes de usarla.",
         ruta=ruta,
         clasificacion=clasificacion,
-        respuesta_sugerida=texto.strip(),
+        respuesta_sugerida=respuesta_sugerida,
     )
 
 
