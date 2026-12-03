@@ -63,9 +63,10 @@ DEFINICIONES = {
 
 INSTRUCCIONES_ANALISIS = """Eres un asistente para dueños de restaurantes.
 1. Usa la herramienta clasificar_resena con el texto de la reseña del cliente.
-2. Con el resultado, escribe una respuesta breve y amable (máximo 3 frases) dirigida al cliente.
-   Si la reseña es negativa, discúlpate y comprométete a mejorar; si es positiva, agradece.
-No inventes datos que no estén en la reseña.
+2. Escribe una respuesta breve y amable (máximo 3 frases) dirigida al cliente.
+3. Lee la reseña completa: si menciona alguna queja, reconócela y ofrece mejorar, aunque la
+   clasificación sea positiva. Si el cliente dice que no volverá, no le digas que esperas verlo pronto.
+Si la reseña es solo positiva, agradece. No inventes datos que no estén en la reseña.
 Responde solo con el texto de la respuesta al cliente."""
 
 INSTRUCCIONES_METRICAS = """Eres un asistente para dueños de restaurantes.
