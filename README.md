@@ -97,6 +97,85 @@ El preprocesamiento de texto viaja dentro del pipeline guardado (`preprocess →
 el entrenamiento y la API usan exactamente el mismo código. La semilla es 42 y las versiones de
 las librerías están fijadas en `requirements.txt`.
 
+## Agente de IA (proyecto final individual)
+
+Este repositorio es el proyecto individual de **Melissa Sanchez Cuellar**. Parte del proyecto del
+primer parcial, identificado con la etiqueta `base-parcial1` (commit `c663dee`, merge del PR #21), y
+le agrega un **asistente de respuesta a reseñas**: usa el modelo de Regresión Logística como
+herramienta, decide la ruta con un modelo de lenguaje (Groq) y pide aprobación humana antes de
+guardar una respuesta.
+
+Documentación: `docs/agente_caso_de_uso.md` (caso de uso), `docs/informe_agente.md` (informe técnico)
+y `docs/evidencias/casos_prueba.md` (casos de prueba con su registro de ejecución).
+
+### Instalación
+
+```bash
+git clone https://github.com/MelissaSanchez20/Opiniometro_Agente_IA.git
+cd Opiniometro_Agente_IA
+
+python -m venv venv
+venv\Scripts\activate              
+
+pip install -r requirements.txt
+python -m nltk.downloader stopwords
+python -m spacy download es_core_news_sm
+python -m src.models.train         
+
+cd frontend
+npm ci
+cd ..
+```
+
+Probado con Python 3.14.2 en Windows.
+
+### Configuración
+
+Copia `.env.example` como `.env` (en Windows: `copy .env.example .env`) y completa tu clave gratuita
+de https://console.groq.com:
+
+| Variable | Para qué sirve |
+|---|---|
+| `GROQ_API_KEY` | Clave de Groq (obligatoria) |
+| `GROQ_MODEL` | Modelo de lenguaje (por defecto `openai/gpt-oss-120b`) |
+| `OPINIOMETRO_API_URL` | Dirección de la API del primer parcial (por defecto `http://127.0.0.1:8000`) |
+
+El archivo `.env` está en `.gitignore` y nunca se sube.
+
+### Ejecución (dos terminales)
+
+```bash
+# Terminal 1: backend
+uvicorn api.main:app --reload
+
+# Terminal 2: frontend
+cd frontend
+npm run dev
+```
+
+Abre http://localhost:5173 y entra a la pestaña **Asistente IA**.
+
+| Endpoint | Para qué sirve |
+|---|---|
+| `POST /api/v1/agente/mensaje` | El agente decide la ruta, usa las herramientas y propone una respuesta |
+| `POST /api/v1/agente/decision` | Human in the loop: aprobar, editar o rechazar la respuesta pendiente |
+
+### Pruebas y evidencia
+
+```bash
+python -m pytest -q                
+python -m scripts.ejecutar_casos    
+```
+
+El segundo comando regenera `docs/evidencias/casos_prueba.md`.
+
+### Dónde está el código del agente
+
+- `src/agente/`: `llm.py` (cliente de Groq), `router.py` (elige la ruta), `herramientas.py`
+  (envuelven la API del primer parcial), `agente.py` (especialistas, Tool use y límites),
+  `aprobacion.py` (Human in the loop) y `registro.py` (log en `artifacts/agente/registro.jsonl`).
+- `api/routers/agente.py`: endpoints del agente.
+- `frontend/src/components/AsistenteResenas.jsx`: pestaña del asistente.
 ## Autoría
 
 Ver `CONTRIBUCIONES.md`. Uso de asistentes de IA declarado en `docs/informe_modelado.md`.
