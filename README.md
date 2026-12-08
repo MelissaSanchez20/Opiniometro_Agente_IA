@@ -9,14 +9,14 @@ que siempre dice "positivo", saca 0,48). Detalle en `docs/resultados_experimento
 
 ## Requisitos
 
-- Python [completar versión probada, por ejemplo 3.12]
+- Python 3.14 (probado con 3.14.2)
 - Conexión a internet la primera vez (descarga del dataset, de NLTK y de spaCy)
 
 ## Instalación desde cero
 
 ```bash
-git clone https://github.com/facass24/Restaurantes_Opiniometro.git
-cd Restaurantes_Opiniometro
+git clone https://github.com/MelissaSanchez20/Opiniometro_Agente_IA.git
+cd Opiniometro_Agente_IA
 
 python -m venv .venv
 source .venv/bin/activate          # En Windows: .venv\Scripts\activate
@@ -69,7 +69,15 @@ Si `artifacts/model.joblib` no existe, la API usa un modelo heurístico de respa
 
 ## Frontend
 
-[Completar con las instrucciones del frontend: carpeta `frontend/`, `npm install`, `npm run dev`.]
+Con la API ya encendida, abre otra terminal y ejecuta:
+
+```
+cd frontend
+npm install
+npm run dev
+```
+
+Abre en el navegador la dirección que muestra la terminal (normalmente `http://localhost:5173`).
 
 ## Pruebas
 
@@ -178,4 +186,4 @@ El segundo comando regenera `docs/evidencias/casos_prueba.md`.
 - `frontend/src/components/AsistenteResenas.jsx`: pestaña del asistente.
 ## Autoría
 
-Ver `CONTRIBUCIONES.md`. Uso de asistentes de IA declarado en `docs/informe_modelado.md`.
+Ver `CONTRIBUCIONES.md`. Uso de asistentes de IA declarado en la sección 7 de `docs/Informe_Agente_IA.pdf`.
