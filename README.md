@@ -105,7 +105,7 @@ le agrega un **asistente de respuesta a reseñas**: usa el modelo de Regresión 
 herramienta, decide la ruta con un modelo de lenguaje (Groq) y pide aprobación humana antes de
 guardar una respuesta.
 
-Documentación: `docs/agente_caso_de_uso.md` (caso de uso), `docs/informe_agente.md` (informe técnico)
+Documentación: `docs/agente_caso_de_uso.md` (caso de uso), `docs/Informe_Agente_IA.pdf` (informe técnico)
 y `docs/evidencias/casos_prueba.md` (casos de prueba con su registro de ejecución).
 
 ### Instalación
